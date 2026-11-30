@@ -42,7 +42,6 @@ export const LESSON_ONE_STEPS: LessonStep[] = [
           <HElectronicsLogo size={44} title="" />
           <div>
             <p className="label">Electronics with Haktan</p>
-            <p className="value text-[15px] text-glow">Engineering Workbench · Module 01</p>
           </div>
         </div>
 

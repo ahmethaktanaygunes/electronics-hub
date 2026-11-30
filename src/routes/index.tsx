@@ -10,20 +10,20 @@ import { useUi } from "@/i18n/languageContext";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Electronics with Haktan — Basic Electronics Engineering Workbench" },
+      { title: "Electronics with Haktan — Basic Electronics" },
       {
         name: "description",
         content:
-          "A dark technical workbench for basic electronics: interactive voltage divider, resistor colour-code, Ohm's law simulation and complete lesson modules.",
+          "A technical learning platform for basic electronics: interactive voltage divider, resistor colour-code, Ohm's law simulation and complete lesson modules.",
       },
       {
         property: "og:title",
-        content: "Electronics with Haktan — Basic Electronics Engineering Workbench",
+        content: "Electronics with Haktan — Basic Electronics",
       },
       {
         property: "og:description",
         content:
-          "Interactive basic electronics reference: Ohm's law simulator, resistor calculators, voltage divider workbench, and structured engineering curriculum.",
+          "Interactive basic electronics reference: Ohm's law simulator, resistor calculators, voltage divider, and structured engineering curriculum.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,38 +39,11 @@ function Index() {
       <SiteHeader />
       <main>
         <Hero />
-        <Approach />
         <Curriculum />
         <Tools />
       </main>
       <Footer />
     </div>
-  );
-}
-
-function Approach() {
-  const t = useUi();
-  const items = [
-    ["01", t.methodItems[0].title, t.methodItems[0].description],
-    ["02", t.methodItems[1].title, t.methodItems[1].description],
-    ["03", t.methodItems[2].title, t.methodItems[2].description],
-  ];
-
-  return (
-    <section className="border-b border-rule bg-surface">
-      <div className="mx-auto max-w-[1360px] px-5 py-10">
-        <p className="label">{t.methodSection}</p>
-        <div className="mt-4 grid grid-cols-1 border-t border-l border-rule md:grid-cols-3">
-          {items.map(([n, t, d]) => (
-            <article key={n} className="-mt-px -ml-px border-t border-l border-rule p-5">
-              <span className="value text-[12px] text-signal">{n}</span>
-              <h3 className="mt-2 text-[16px] font-semibold tracking-tight">{t}</h3>
-              <p className="mt-2 text-[13.5px] text-muted-foreground">{d}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -109,7 +82,6 @@ function Footer() {
             Electronics with <span className="text-signal">Haktan</span>
           </span>
         </span>
-        <span className="label">{t.workbench}</span>
         <span className="label">{t.footerTrack}</span>
       </div>
     </footer>

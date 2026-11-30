@@ -25,8 +25,6 @@ export interface UiStrings {
   live: string;
   voltageDividerSchematic: string;
   percentOfInput: string;
-  methodSection: string;
-  methodItems: Array<{ title: string; description: string }>;
   toolsSection: string;
   toolsTitle: string;
   toolsLead: string;
@@ -63,8 +61,6 @@ export interface UiStrings {
   /** Site header */
   navLessons: string;
   navCalculators: string;
-  workbench: string;
-
   /** Curriculum index */
   curriculumTitle: string;
   curriculumLead: string;
@@ -165,24 +161,6 @@ export const UI: Record<Lang, UiStrings> = {
     live: "live",
     voltageDividerSchematic: "Voltage divider schematic",
     percentOfInput: "of input",
-    methodSection: "Section 02 · Method",
-    methodItems: [
-      {
-        title: "Derive before you simulate",
-        description:
-          "Each concept starts from the governing equation and a hand-calculated component value. Simulation only checks the derivation.",
-      },
-      {
-        title: "Every value is measurable",
-        description:
-          "Each circuit is drawn so it can be built on a breadboard and probed, then compared against the predicted node voltages.",
-      },
-      {
-        title: "Tolerances are part of the answer",
-        description:
-          "E-series rounding, resistor tolerance and power derating are treated as first-class design inputs, not footnotes.",
-      },
-    ],
     toolsSection: "Section 04 · Interactive workbench",
     toolsTitle: "Basic electronics calculators",
     toolsLead:
@@ -217,8 +195,6 @@ export const UI: Record<Lang, UiStrings> = {
     power: "Power",
     navLessons: "Lessons",
     navCalculators: "Calculators",
-    workbench: "Engineering Workbench",
-
     curriculumTitle: "Basic Electronics curriculum",
     curriculumLead:
       "Modules are ordered by dependency. Each lesson opens with a derivation and ends with a circuit you can measure on the bench.",
@@ -318,24 +294,6 @@ export const UI: Record<Lang, UiStrings> = {
     live: "canlı",
     voltageDividerSchematic: "Gerilim bölücü şeması",
     percentOfInput: "girişin yüzdesi",
-    methodSection: "Bölüm 02 · Yöntem",
-    methodItems: [
-      {
-        title: "Simüle etmeden önce türetin",
-        description:
-          "Her kavram temel denklemden ve elle hesaplanan bir bileşen değerinden başlar. Simülasyon yalnızca türetimi kontrol eder.",
-      },
-      {
-        title: "Her değer ölçülebilir",
-        description:
-          "Her devre breadboard üzerinde kurulup probla ölçülecek şekilde çizilir ve tahmin edilen düğüm gerilimleriyle karşılaştırılır.",
-      },
-      {
-        title: "Toleranslar cevabın parçasıdır",
-        description:
-          "E-serisi yuvarlama, direnç toleransı ve güç düşürme ilk düzey tasarım girdisi olarak ele alınır.",
-      },
-    ],
     toolsSection: "Bölüm 04 · Etkileşimli tezgâh",
     toolsTitle: "Temel elektronik hesaplayıcıları",
     toolsLead:
@@ -370,8 +328,6 @@ export const UI: Record<Lang, UiStrings> = {
     power: "Güç",
     navLessons: "Dersler",
     navCalculators: "Hesaplayıcılar",
-    workbench: "Mühendislik Tezgâhı",
-
     curriculumTitle: "Temel Elektronik müfredatı",
     curriculumLead:
       "Modüller bağımlılık sırasına göre dizilmiştir. Her ders bir türetmeyle başlar ve tezgâhta ölçebileceğiniz bir devreyle biter.",
