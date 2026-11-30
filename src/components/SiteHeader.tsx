@@ -33,8 +33,7 @@ export function SiteHeader() {
             {t.navLessons}
           </Link>
           <Link
-            to="/"
-            hash="tools"
+            to="/calculators"
             className="hidden items-center whitespace-nowrap border-l border-rule px-4 text-[13px] text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground sm:flex"
           >
             {t.navCalculators}

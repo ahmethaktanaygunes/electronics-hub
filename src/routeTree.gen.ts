@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
@@ -18,6 +19,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculatorsRoute = CalculatorsRouteImport.update({
+  id: '/calculators',
+  path: '/calculators',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -43,6 +49,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
@@ -65,12 +74,25 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register' | '/lessons/$lessonId' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/calculators'
+    | '/login'
+    | '/register'
+    | '/lessons/$lessonId'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register' | '/lessons/$lessonId' | '/api/auth/$'
+  to:
+    | '/'
+    | '/calculators'
+    | '/login'
+    | '/register'
+    | '/lessons/$lessonId'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/calculators'
     | '/login'
     | '/register'
     | '/lessons/$lessonId'
@@ -79,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalculatorsRoute: typeof CalculatorsRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
@@ -92,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculators': {
+      id: '/calculators'
+      path: '/calculators'
+      fullPath: '/calculators'
+      preLoaderRoute: typeof CalculatorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -127,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalculatorsRoute: CalculatorsRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,

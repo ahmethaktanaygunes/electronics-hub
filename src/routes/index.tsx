@@ -3,8 +3,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { Hero } from "@/components/Hero";
 import { Curriculum } from "@/components/Curriculum";
-import { ResistorCalculator } from "@/components/tools/ResistorCalculator";
-import { OhmsLaw } from "@/components/tools/OhmsLaw";
 import { useUi } from "@/i18n/languageContext";
 
 export const Route = createFileRoute("/")({
@@ -14,7 +12,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A technical learning platform for basic electronics: interactive voltage divider, resistor colour-code, Ohm's law simulation and complete lesson modules.",
+          "A technical learning platform for basic electronics with interactive lessons and a structured curriculum.",
       },
       {
         property: "og:title",
@@ -22,8 +20,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content:
-          "Interactive basic electronics reference: Ohm's law simulator, resistor calculators, voltage divider, and structured engineering curriculum.",
+        content: "Interactive basic electronics lessons and a structured engineering curriculum.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,34 +37,9 @@ function Index() {
       <main>
         <Hero />
         <Curriculum />
-        <Tools />
       </main>
       <Footer />
     </div>
-  );
-}
-
-function Tools() {
-  const t = useUi();
-  return (
-    <section id="tools" className="border-b border-rule">
-      <div className="mx-auto max-w-[1360px] px-5 py-12">
-        <div className="border-b border-rule pb-4">
-          <p className="label">{t.toolsSection}</p>
-          <h2 className="mt-1 text-[26px] font-semibold tracking-tight">
-            {t.toolsTitle}
-          </h2>
-          <p className="mt-2 max-w-[70ch] text-[14px] text-muted-foreground">
-            {t.toolsLead}
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <ResistorCalculator />
-          <OhmsLaw />
-        </div>
-      </div>
-    </section>
   );
 }
 
