@@ -18,11 +18,10 @@ export interface UiStrings {
   heroHighlightLessons: string;
   heroHighlightCalculators: string;
   heroHighlightPractical: string;
-  miniWorkbench: string;
+  voltageDividerExample: string;
   heroSignalPath: string;
   heroSourceLabel: string;
   heroOutputNodeLabel: string;
-  live: string;
   voltageDividerSchematic: string;
   percentOfInput: string;
   toolsSection: string;
@@ -154,11 +153,10 @@ export const UI: Record<Lang, UiStrings> = {
     heroHighlightLessons: "Interactive Lessons",
     heroHighlightCalculators: "Engineering Calculators",
     heroHighlightPractical: "Practical Learning",
-    miniWorkbench: "Voltage divider workbench",
+    voltageDividerExample: "Voltage divider example",
     heroSignalPath: "Signal path · voltage divider",
     heroSourceLabel: "Supply",
     heroOutputNodeLabel: "Output node",
-    live: "live",
     voltageDividerSchematic: "Voltage divider schematic",
     percentOfInput: "of input",
     toolsSection: "Section 04 · Interactive workbench",
@@ -287,11 +285,10 @@ export const UI: Record<Lang, UiStrings> = {
     heroHighlightLessons: "Etkileşimli Dersler",
     heroHighlightCalculators: "Mühendislik Hesaplayıcıları",
     heroHighlightPractical: "Uygulamalı Öğrenme",
-    miniWorkbench: "Gerilim bölücü tezgâhı",
+    voltageDividerExample: "Gerilim bölücü örneği",
     heroSignalPath: "Sinyal yolu · gerilim bölücü",
     heroSourceLabel: "Besleme",
     heroOutputNodeLabel: "Çıkış düğümü",
-    live: "canlı",
     voltageDividerSchematic: "Gerilim bölücü şeması",
     percentOfInput: "girişin yüzdesi",
     toolsSection: "Bölüm 04 · Etkileşimli tezgâh",

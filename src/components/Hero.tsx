@@ -2,10 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useUi } from "@/i18n/languageContext";
 
-/**
- * Mini workbench: resistive voltage divider.
- * R1 / R2 / Vin drive the live node voltage and the output waveform.
- */
+/** Adjustable voltage divider example. */
 export function Hero() {
   const t = useUi();
   const [r1, setR1] = useState(10);
@@ -90,11 +87,7 @@ export function Hero() {
         <div className="graticule bg-surface px-4 py-8 sm:px-6 lg:px-5 lg:py-12 xl:px-8">
           <div className="panel border-rule-strong shadow-[0_0_32px_-24px_var(--signal)]">
             <div className="panel-head">
-              <span>{t.miniWorkbench}</span>
-              <span className="flex items-center gap-2 text-trace">
-                <span className="h-1.5 w-1.5 bg-trace" aria-hidden="true" />
-                {t.live}
-              </span>
+              <span>{t.voltageDividerExample}</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_190px]">
@@ -124,7 +117,7 @@ export function Hero() {
                       fill="var(--surface-2)"
                       stroke="var(--foreground)"
                     />
-                    <path d="M112 100 V112" />
+                    <path d="M112 100 V125" />
                     <rect
                       x="94"
                       y="125"
