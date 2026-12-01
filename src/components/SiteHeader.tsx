@@ -8,20 +8,15 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur-[2px]">
-      <div className="mx-auto flex h-14 max-w-[1360px] items-stretch px-0 sm:h-20">
-        <div className="flex shrink-0 items-center gap-1 whitespace-nowrap border-r border-rule px-2 sm:gap-2.5 sm:px-5">
+      <div className="mx-auto flex h-12 max-w-[1360px] items-stretch px-0">
+        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-r border-rule px-2 sm:gap-2.5 sm:px-5">
           <Link
             to="/"
-            aria-label="LearnElectronics home"
-            className="flex shrink-0 items-center transition-opacity hover:opacity-80"
+            className="value text-[11px] font-semibold tracking-tight transition-colors hover:text-signal sm:text-[15px]"
           >
-            <img
-              src="/learnelectronics-logo.png"
-              alt="LearnElectronics"
-              className="h-10 w-[72px] object-contain sm:h-16 sm:w-[114px]"
-            />
+            LearnElectronics
           </Link>
-          <span className="label text-[8px] text-muted-foreground sm:text-[10px]">made by</span>
+          <span className="label text-[8px] text-muted-foreground sm:text-[10px]">by</span>
           <a
             href="https://ahmethaktanaygunes.vercel.app"
             target="_blank"
