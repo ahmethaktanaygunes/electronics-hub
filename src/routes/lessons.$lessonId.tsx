@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { LessonOne } from "@/components/lesson/LessonOne";
 import { LessonTwo } from "@/components/lesson/LessonTwo";
 import { getLessonById, lessonText, type Lesson, type LessonTopic } from "@/data/lessons";
@@ -23,8 +22,8 @@ export const Route = createFileRoute("/lessons/$lessonId")({
     meta: [
       {
         title: lessonData(loaderData)?.title
-          ? `${lessonData(loaderData)!.title} — Electronics with Haktan`
-          : "Lesson — Electronics with Haktan",
+          ? `${lessonData(loaderData)!.title} — LearnElectronics`
+          : "Lesson — LearnElectronics",
       },
       {
         name: "description",
@@ -141,17 +140,8 @@ function LessonPage() {
       <footer className="border-t border-rule bg-surface-2">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 py-6">
           <span className="flex items-center gap-2">
-            <HElectronicsLogo size={20} title="" glow={false} />
             <span className="value text-[13px] font-semibold">
-              {lang === "tr" ? (
-                <>
-                  Haktan ile <span className="text-signal">Elektronik</span>
-                </>
-              ) : (
-                <>
-                  Electronics with <span className="text-signal">Haktan</span>
-                </>
-              )}
+              Learn<span className="text-signal">Electronics</span>
             </span>
           </span>
           <Link to="/" hash="curriculum" className="label hover:text-foreground">

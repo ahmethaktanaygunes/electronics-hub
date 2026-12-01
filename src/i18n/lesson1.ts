@@ -7,7 +7,6 @@ const LESSON_ONE_TR: Record<string, string> = {
   "Mini Test": "Mini Test",
   "Introduction to Electronics & Ohm’s Law": "Elektroniğe Giriş ve Ohm Kanunu",
   "Lesson 1 · Beginner · 25 min · card-by-card": "Ders 1 · Başlangıç · 25 dk · kart kart",
-  "Electronics with Haktan": "Haktan ile Elektronik",
   "This lesson runs card by card instead of as one long page. Read one idea, then prove it with one question. A question card locks the flow until it is solved — a correct answer opens the next step.":
     "Bu ders uzun bir sayfa yerine kartlar hâlinde ilerler. Her kartta bir fikri okuyup bir soruyla pekiştirin. Soru kartı çözülene kadar ilerlemeyi durdurur; doğru cevap bir sonraki adımı açar.",
   "What you will learn": "Neler öğreneceksiniz",

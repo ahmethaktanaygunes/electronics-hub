@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
-      { title: "Create an account — Electronics with Haktan" },
+      { title: "Create an account — LearnElectronics" },
       {
         name: "description",
         content:

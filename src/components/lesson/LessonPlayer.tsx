@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { QuizCard, type QuizResult } from "@/components/lesson/QuizCard";
 import type { LessonStep } from "@/components/lesson/lessonTypes";
 import { useLanguage, useUi } from "@/i18n/languageContext";
@@ -162,9 +161,8 @@ export function LessonPlayer({
               {finished ? (
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center gap-3">
-                    <HElectronicsLogo size={44} title="" animated />
                     <div>
-                      <p className="label">{t.lessonFinished}</p>
+                      <p className="label">LearnElectronics · {t.lessonFinished}</p>
                       <h2 className="text-[24px] leading-tight font-semibold tracking-tight">
                         {lessonTitle}
                       </h2>

@@ -2,7 +2,6 @@ import { CIRCUIT_QUESTIONS, UNIT_CONVERSIONS } from "@/data/lesson1Quiz";
 import type { QuizItem } from "@/data/quizTypes";
 import { cloneElement, isValidElement, type ReactNode } from "react";
 import { OhmsLawSimulation } from "@/components/lesson/OhmsLawSimulation";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { Bullets, Formula, InfoCard, StatTile, Worked } from "@/components/lesson/lessonUi";
 import type { LessonStep } from "@/components/lesson/lessonTypes";
 import type { Lang } from "@/i18n/lang";
@@ -39,10 +38,7 @@ export const LESSON_ONE_STEPS: LessonStep[] = [
     content: (
       <div className="space-y-5">
         <div className="flex items-center gap-3">
-          <HElectronicsLogo size={44} title="" />
-          <div>
-            <p className="label">Electronics with Haktan</p>
-          </div>
+          <p className="label">LearnElectronics</p>
         </div>
 
         <p className="text-[14px] leading-relaxed text-muted-foreground">

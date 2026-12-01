@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { AuthStatus } from "@/components/AuthStatus";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useUi } from "@/i18n/languageContext";
 
@@ -10,19 +9,29 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur-[2px]">
       <div className="mx-auto flex h-12 max-w-[1360px] items-stretch px-0">
-        <Link
-          to="/"
-          className="group flex items-center gap-2.5 whitespace-nowrap border-r border-rule px-4 transition-colors hover:bg-surface-2 sm:px-5"
-        >
-          <HElectronicsLogo
-            size={26}
-            title=""
-            className="shrink-0 transition-transform duration-300 group-hover:scale-[1.06]"
-          />
-          <span className="value hidden text-[14px] font-semibold tracking-tight whitespace-nowrap sm:inline sm:text-[15px]">
-            Electronics with <span className="text-signal">Haktan</span>
-          </span>
-        </Link>
+        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-r border-rule px-2 sm:gap-2.5 sm:px-5">
+          <Link
+            to="/"
+            className="value text-[11px] font-semibold tracking-tight transition-colors hover:text-signal sm:text-[15px]"
+          >
+            LearnElectronics
+          </Link>
+          <span className="label text-[8px] text-muted-foreground sm:text-[10px]">made by</span>
+          <a
+            href="https://ahmethaktanaygunes.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Ahmet Haktan Ay Güneş's portfolio"
+            title="Ahmet Haktan Ay Güneş"
+            className="flex shrink-0 items-center transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          >
+            <img
+              src="/portfolio-logo.png"
+              alt="Ahmet Haktan Ay Güneş"
+              className="h-5 w-10 object-contain sm:h-6 sm:w-12"
+            />
+          </a>
+        </div>
 
         <div className="ml-auto flex shrink-0 items-stretch">
           <Link

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { Hero } from "@/components/Hero";
 import { Curriculum } from "@/components/Curriculum";
 import { useUi } from "@/i18n/languageContext";
@@ -8,7 +7,7 @@ import { useUi } from "@/i18n/languageContext";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Electronics with Haktan — Basic Electronics" },
+      { title: "LearnElectronics — Basic Electronics" },
       {
         name: "description",
         content:
@@ -16,7 +15,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Electronics with Haktan — Basic Electronics",
+        content: "LearnElectronics — Basic Electronics",
       },
       {
         property: "og:description",
@@ -49,9 +48,8 @@ function Footer() {
     <footer className="bg-surface-2 border-t border-rule">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 py-6">
         <span className="flex items-center gap-2">
-          <HElectronicsLogo size={20} title="" glow={false} />
           <span className="value text-[13px] font-semibold">
-            Electronics with <span className="text-signal">Haktan</span>
+            Learn<span className="text-signal">Electronics</span>
           </span>
         </span>
         <span className="label">{t.footerTrack}</span>

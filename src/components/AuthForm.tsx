@@ -6,7 +6,6 @@ import { z } from "zod";
 import { signIn, signUp } from "@/lib/auth-client";
 import { useUi } from "@/i18n/languageContext";
 import type { UiStrings } from "@/i18n/ui";
-import { HElectronicsLogo } from "@/components/HElectronicsLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -100,16 +99,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <span className="value text-[11px] text-glow">AUTH</span>
         </div>
         <div className="px-5 py-6">
-          <div className="flex items-center gap-3">
-            <HElectronicsLogo size={36} title="" />
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
-                Electronics with Haktan
-              </p>
-              <h1 className="text-[20px] leading-tight font-semibold tracking-tight">
-                {isRegister ? t.registerTitle : t.loginTitle}
-              </h1>
-            </div>
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
+              LearnElectronics
+            </p>
+            <h1 className="text-[20px] leading-tight font-semibold tracking-tight">
+              {isRegister ? t.registerTitle : t.loginTitle}
+            </h1>
           </div>
           <p className="mt-3 text-[13.5px] text-muted-foreground">
             {isRegister ? t.registerSubtitle : t.loginSubtitle}

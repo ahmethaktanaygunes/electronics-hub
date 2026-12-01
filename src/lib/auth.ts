@@ -21,7 +21,7 @@ const secret = process.env["BETTER_AUTH_SECRET"];
  *   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
  */
 export const auth = betterAuth({
-  appName: "Electronics with Haktan",
+  appName: "LearnElectronics",
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: { user, session, account, verification },
