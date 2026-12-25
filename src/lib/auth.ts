@@ -30,6 +30,16 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
   },
+  user: {
+    additionalFields: {
+      isTevitStudent: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: true,
+      },
+    },
+  },
   session: {
     // 7 days, refreshed once a day.
     expiresIn: 60 * 60 * 24 * 7,

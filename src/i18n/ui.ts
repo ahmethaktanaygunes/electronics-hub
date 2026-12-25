@@ -120,6 +120,7 @@ export interface UiStrings {
   registerTitle: string;
   registerSubtitle: string;
   fullName: string;
+  tevitStudent: string;
   authEmail: string;
   authPassword: string;
   continueWithGoogle: string;
@@ -253,6 +254,7 @@ export const UI: Record<Lang, UiStrings> = {
     registerTitle: "Create an account",
     registerSubtitle: "Create an account to enrol in live lessons.",
     fullName: "Full name",
+    tevitStudent: "I am a TEVİT student",
     authEmail: "Email",
     authPassword: "Password",
     continueWithGoogle: "Continue with Google",
@@ -385,6 +387,7 @@ export const UI: Record<Lang, UiStrings> = {
     registerTitle: "Hesap oluştur",
     registerSubtitle: "Canlı derslere kaydolmak için bir hesap oluşturun.",
     fullName: "Ad soyad",
+    tevitStudent: "TEVİT öğrencisiyim",
     authEmail: "E-posta",
     authPassword: "Şifre",
     continueWithGoogle: "Google ile devam et",

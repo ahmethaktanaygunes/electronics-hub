@@ -1,4 +1,6 @@
 import { createAuthClient } from "better-auth/react";
+import { inferAdditionalFields } from "better-auth/client/plugins";
+import type { Auth } from "@/lib/auth";
 
 /**
  * Browser-side Better Auth client.
@@ -9,6 +11,9 @@ import { createAuthClient } from "better-auth/react";
  */
 const baseURL = import.meta.env["VITE_BETTER_AUTH_URL"] as string | undefined;
 
-export const authClient = createAuthClient(baseURL ? { baseURL } : {});
+export const authClient = createAuthClient({
+  ...(baseURL ? { baseURL } : {}),
+  plugins: [inferAdditionalFields<Auth>()],
+});
 
 export const { signIn, signUp, signOut, useSession } = authClient;

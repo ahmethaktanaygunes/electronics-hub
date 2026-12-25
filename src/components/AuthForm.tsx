@@ -7,6 +7,7 @@ import { signIn, signUp } from "@/lib/auth-client";
 import { useUi } from "@/i18n/languageContext";
 import type { UiStrings } from "@/i18n/ui";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
   Form,
@@ -27,6 +28,7 @@ function buildSchema(mode: Mode, t: UiStrings) {
       mode === "register"
         ? z.string().min(8, t.errPasswordMin)
         : z.string().min(1, t.errPasswordRequired),
+    isTevitStudent: z.boolean(),
   });
 }
 
@@ -49,7 +51,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: "", email: "", password: "", isTevitStudent: false },
   });
 
   const onSubmit = form.handleSubmit(async (values) => {
@@ -60,6 +62,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         name: values.name.trim(),
         email: values.email,
         password: values.password,
+        isTevitStudent: values.isTevitStudent,
       });
       if (error) {
         setFormError(messageFor(error.status, mode, t));
@@ -128,6 +131,31 @@ export function AuthForm({ mode }: { mode: Mode }) {
                         />
                       </FormControl>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {isRegister && (
+                <FormField
+                  control={form.control}
+                  name="isTevitStudent"
+                  render={({ field }) => (
+                    <FormItem>
+                      <div className="flex items-center gap-2">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={(checked) => field.onChange(checked === true)}
+                            onBlur={field.onBlur}
+                            name={field.name}
+                            ref={field.ref}
+                          />
+                        </FormControl>
+                        <FormLabel className="cursor-pointer text-[13px]">
+                          {t.tevitStudent}
+                        </FormLabel>
+                      </div>
                     </FormItem>
                   )}
                 />
