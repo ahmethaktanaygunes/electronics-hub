@@ -10,15 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ApiAdminRouteImport } from './routes/api/admin'
+import { Route as ApiSiteSessionRouteImport } from './routes/api/site-session'
+import { Route as ApiStudentProgressRouteImport } from './routes/api/student-progress'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculatorsRoute = CalculatorsRouteImport.update({
@@ -36,6 +45,21 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminRoute = ApiAdminRouteImport.update({
+  id: '/api/admin',
+  path: '/api/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSiteSessionRoute = ApiSiteSessionRouteImport.update({
+  id: '/api/site-session',
+  path: '/api/site-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStudentProgressRoute = ApiStudentProgressRouteImport.update({
+  id: '/api/student-progress',
+  path: '/api/student-progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
   id: '/lessons/$lessonId',
   path: '/lessons/$lessonId',
@@ -49,26 +73,38 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/site-session': typeof ApiSiteSessionRoute
+  '/api/student-progress': typeof ApiStudentProgressRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/site-session': typeof ApiSiteSessionRoute
+  '/api/student-progress': typeof ApiStudentProgressRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/calculators': typeof CalculatorsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/api/admin': typeof ApiAdminRoute
+  '/api/site-session': typeof ApiSiteSessionRoute
+  '/api/student-progress': typeof ApiStudentProgressRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -76,34 +112,50 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/calculators'
     | '/login'
     | '/register'
+    | '/api/admin'
+    | '/api/site-session'
+    | '/api/student-progress'
     | '/lessons/$lessonId'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/calculators'
     | '/login'
     | '/register'
+    | '/api/admin'
+    | '/api/site-session'
+    | '/api/student-progress'
     | '/lessons/$lessonId'
     | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/calculators'
     | '/login'
     | '/register'
+    | '/api/admin'
+    | '/api/site-session'
+    | '/api/student-progress'
     | '/lessons/$lessonId'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   CalculatorsRoute: typeof CalculatorsRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  ApiAdminRoute: typeof ApiAdminRoute
+  ApiSiteSessionRoute: typeof ApiSiteSessionRoute
+  ApiStudentProgressRoute: typeof ApiStudentProgressRoute
   LessonsLessonIdRoute: typeof LessonsLessonIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -115,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculators': {
@@ -138,6 +197,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin': {
+      id: '/api/admin'
+      path: '/api/admin'
+      fullPath: '/api/admin'
+      preLoaderRoute: typeof ApiAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/site-session': {
+      id: '/api/site-session'
+      path: '/api/site-session'
+      fullPath: '/api/site-session'
+      preLoaderRoute: typeof ApiSiteSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/student-progress': {
+      id: '/api/student-progress'
+      path: '/api/student-progress'
+      fullPath: '/api/student-progress'
+      preLoaderRoute: typeof ApiStudentProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lessons/$lessonId': {
       id: '/lessons/$lessonId'
       path: '/lessons/$lessonId'
@@ -157,9 +237,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   CalculatorsRoute: CalculatorsRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  ApiAdminRoute: ApiAdminRoute,
+  ApiSiteSessionRoute: ApiSiteSessionRoute,
+  ApiStudentProgressRoute: ApiStudentProgressRoute,
   LessonsLessonIdRoute: LessonsLessonIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

@@ -3,11 +3,13 @@ import type { QuizItem } from "@/data/quizTypes";
 import { useUi } from "@/i18n/languageContext";
 
 export interface QuizResult {
+  prompt: string;
   /** True when the learner solved it without revealing the solution. */
   correct: boolean;
   /** True when the worked / model answer was revealed. */
   revealed: boolean;
   attempts: number;
+  responses: string[];
 }
 
 export interface QuizCardProps {
@@ -29,6 +31,7 @@ export function QuizCard({ item, onSolved }: QuizCardProps) {
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [attempts, setAttempts] = useState(0);
+  const [responses, setResponses] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [solved, setSolved] = useState(false);
   const [shakeKey, setShakeKey] = useState(0);
@@ -50,19 +53,36 @@ export function QuizCard({ item, onSolved }: QuizCardProps) {
       value.trim().length > 0 &&
       Number.isFinite(parsed) &&
       Math.abs(parsed - numeric.answer) <= Math.abs(numeric.answer) * numeric.tolerance;
+    const recordedResponses = [...responses, value.trim()];
+    setResponses(recordedResponses);
     setAttempts(tried);
     setStatus(ok ? "correct" : "wrong");
-    if (ok) settle({ correct: true, revealed: false, attempts: tried });
-    else setShakeKey((k) => k + 1);
+    if (ok) {
+      settle({
+        prompt: item.prompt,
+        correct: true,
+        revealed: false,
+        attempts: tried,
+        responses: recordedResponses,
+      });
+    } else setShakeKey((k) => k + 1);
   };
 
   const choose = (index: number) => {
     if (!choice || solved || wrongOptions.includes(index)) return;
     const tried = attempts + 1;
+    const recordedResponses = [...responses, choice.options[index]!];
+    setResponses(recordedResponses);
     setAttempts(tried);
     if (index === choice.correctIndex) {
       setStatus("correct");
-      settle({ correct: true, revealed: false, attempts: tried });
+      settle({
+        prompt: item.prompt,
+        correct: true,
+        revealed: false,
+        attempts: tried,
+        responses: recordedResponses,
+      });
     } else {
       setStatus("wrong");
       setWrongOptions((prev) => [...prev, index]);
@@ -74,7 +94,13 @@ export function QuizCard({ item, onSolved }: QuizCardProps) {
     if (solved) return;
     setRevealed(true);
     setStatus("idle");
-    settle({ correct: false, revealed: true, attempts });
+    settle({
+      prompt: item.prompt,
+      correct: false,
+      revealed: true,
+      attempts,
+      responses: value.trim() ? [...responses, value.trim()] : responses,
+    });
   };
 
   const kindLabel = numeric ? t.numericAnswer : choice ? t.choiceAnswer : t.writtenAnswer;

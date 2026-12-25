@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { QuizCard, type QuizResult } from "@/components/lesson/QuizCard";
 import type { LessonStep } from "@/components/lesson/lessonTypes";
+import { useSession } from "@/lib/auth-client";
 import { useLanguage, useUi } from "@/i18n/languageContext";
 
 export interface LessonPlayerProps {
@@ -28,11 +29,14 @@ export function LessonPlayer({
 }: LessonPlayerProps) {
   const t = useUi();
   const { lang } = useLanguage();
+  const { data: session } = useSession();
   const total = steps.length;
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [results, setResults] = useState<Record<string, QuizResult>>({});
   const [finished, setFinished] = useState(false);
+  const [progressSaveError, setProgressSaveError] = useState<string | null>(null);
+  const progressSaveQueue = useRef<Promise<void>>(Promise.resolve());
 
   const step = steps[index];
   const quizTotal = useMemo(() => steps.filter((entry) => entry.quiz).length, [steps]);
@@ -95,6 +99,48 @@ export function LessonPlayer({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [index, finished]);
+
+  useEffect(() => {
+    if (!session?.user.isTevitStudent) return;
+
+    let active = true;
+    const body = JSON.stringify({
+      lessonId,
+      currentStep: index,
+      totalSteps: total,
+      completed: finished,
+      answers: results,
+    });
+
+    progressSaveQueue.current = progressSaveQueue.current
+      .then(async () => {
+        if (!active) return;
+        const response = await fetch("/api/student-progress", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body,
+        });
+        if (!response.ok) throw new Error(`Progress save failed with status ${response.status}`);
+        if (active) setProgressSaveError(null);
+      })
+      .catch((error: unknown) => {
+        console.error("Could not save TEVİT student progress.", error);
+        if (active) setProgressSaveError(t.progressSaveError);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [
+    finished,
+    index,
+    lessonId,
+    results,
+    session?.user.id,
+    session?.user.isTevitStudent,
+    t,
+    total,
+  ]);
 
   if (!step) return null;
 
@@ -287,6 +333,11 @@ export function LessonPlayer({
           <p className="mt-4 text-center text-[12px] text-muted-foreground">
             {t.solvedCounter(solvedCount, quizTotal)}
           </p>
+          {progressSaveError && (
+            <p role="alert" className="mt-2 text-center text-[12px] text-warn">
+              {progressSaveError}
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -9,14 +9,17 @@ import type { UiStrings } from "@/i18n/ui";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Info } from "lucide-react";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type Mode = "login" | "register";
 
@@ -155,7 +158,24 @@ export function AuthForm({ mode }: { mode: Mode }) {
                         <FormLabel className="cursor-pointer text-[13px]">
                           {t.tevitStudent}
                         </FormLabel>
+                        <TooltipProvider delayDuration={100}>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button
+                                type="button"
+                                aria-label={t.tevitInfo}
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
+                              >
+                                <Info aria-hidden="true" className="h-4 w-4" />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-[280px]">
+                              <p>{t.tevitInfo}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       </div>
+                      <FormDescription>{t.tevitTrackingNotice}</FormDescription>
                     </FormItem>
                   )}
                 />

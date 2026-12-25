@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { signOut, useSession } from "@/lib/auth-client";
+import { ADMIN_EMAIL } from "@/lib/admin-access";
 import { useUi } from "@/i18n/languageContext";
 import {
   DropdownMenu,
@@ -75,6 +76,14 @@ export function AuthStatus() {
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="label truncate">{session.user.email}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {session.user.email.trim().toLowerCase() === ADMIN_EMAIL && (
+          <>
+            <DropdownMenuItem asChild className="cursor-pointer font-mono text-[12px] uppercase">
+              <Link to="/admin">Yönetim paneli</Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuItem
           className="cursor-pointer font-mono text-[12px] uppercase"
           onSelect={() => {

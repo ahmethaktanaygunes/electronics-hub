@@ -121,6 +121,8 @@ export interface UiStrings {
   registerSubtitle: string;
   fullName: string;
   tevitStudent: string;
+  tevitInfo: string;
+  tevitTrackingNotice: string;
   authEmail: string;
   authPassword: string;
   continueWithGoogle: string;
@@ -137,6 +139,7 @@ export interface UiStrings {
   errEmailTaken: string;
   errGeneric: string;
   errGoogle: string;
+  progressSaveError: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -255,6 +258,9 @@ export const UI: Record<Lang, UiStrings> = {
     registerSubtitle: "Create an account to enrol in live lessons.",
     fullName: "Full name",
     tevitStudent: "I am a TEVİT student",
+    tevitInfo: "This option is reserved for students of the Technology and İrfan Academy.",
+    tevitTrackingNotice:
+      "If selected, your lesson progress, answers, and approximate active time will be visible to the administrator.",
     authEmail: "Email",
     authPassword: "Password",
     continueWithGoogle: "Continue with Google",
@@ -271,6 +277,7 @@ export const UI: Record<Lang, UiStrings> = {
     errEmailTaken: "That email address is already registered.",
     errGeneric: "Something went wrong. Please try again.",
     errGoogle: "Google sign-in could not be completed.",
+    progressSaveError: "Your TEVİT progress could not be saved. Please try again.",
   },
 
   tr: {
@@ -388,6 +395,9 @@ export const UI: Record<Lang, UiStrings> = {
     registerSubtitle: "Canlı derslere kaydolmak için bir hesap oluşturun.",
     fullName: "Ad soyad",
     tevitStudent: "TEVİT öğrencisiyim",
+    tevitInfo: "Bu seçenek yalnızca Teknoloji ve İrfan Akademisi öğrencilerine özeldir.",
+    tevitTrackingNotice:
+      "Seçerseniz ders ilerlemeniz, cevaplarınız ve yaklaşık aktif süreniz yönetici tarafından görülebilir.",
     authEmail: "E-posta",
     authPassword: "Şifre",
     continueWithGoogle: "Google ile devam et",
@@ -404,5 +414,6 @@ export const UI: Record<Lang, UiStrings> = {
     errEmailTaken: "Bu e-posta adresi zaten kayıtlı.",
     errGeneric: "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     errGoogle: "Google ile giriş tamamlanamadı.",
+    progressSaveError: "TEVİT ilerlemeniz kaydedilemedi. Lütfen tekrar deneyin.",
   },
 };

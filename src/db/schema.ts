@@ -2,6 +2,7 @@ import {
   boolean,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -138,6 +139,54 @@ export const enrollment = pgTable(
   ],
 );
 
+export type SavedQuizResult = {
+  prompt: string;
+  correct: boolean;
+  revealed: boolean;
+  attempts: number;
+  responses: string[];
+};
+
+export const studentLessonProgress = pgTable(
+  "student_lesson_progress",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    currentStep: integer("current_step").notNull(),
+    totalSteps: integer("total_steps").notNull(),
+    completed: boolean("completed").default(false).notNull(),
+    answers: jsonb("answers").$type<Record<string, SavedQuizResult>>().default({}).notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("student_lesson_progress_user_lesson_idx").on(table.userId, table.lessonId),
+    index("student_lesson_progress_updated_at_idx").on(table.updatedAt),
+  ],
+);
+
+export const siteSession = pgTable(
+  "site_session",
+  {
+    id: uuid("id").primaryKey(),
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+    countryCode: text("country_code").notNull().default("ZZ"),
+    currentPath: text("current_path").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).defaultNow().notNull(),
+    activeSeconds: integer("active_seconds").default(0).notNull(),
+    pageViews: integer("page_views").default(1).notNull(),
+    isActive: boolean("is_active").default(true).notNull(),
+  },
+  (table) => [
+    index("site_session_started_at_idx").on(table.startedAt),
+    index("site_session_user_id_idx").on(table.userId),
+    index("site_session_country_code_idx").on(table.countryCode),
+  ],
+);
+
 /* ------------------------------------------------------------------ *
  * Relations (for db.query.*)
  * ------------------------------------------------------------------ */
@@ -147,6 +196,8 @@ export const userRelations = relations(user, ({ many }) => ({
   accounts: many(account),
   taughtLessons: many(lesson),
   enrollments: many(enrollment),
+  lessonProgress: many(studentLessonProgress),
+  siteSessions: many(siteSession),
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({
@@ -167,6 +218,14 @@ export const enrollmentRelations = relations(enrollment, ({ one }) => ({
   lesson: one(lesson, { fields: [enrollment.lessonId], references: [lesson.id] }),
 }));
 
+export const studentLessonProgressRelations = relations(studentLessonProgress, ({ one }) => ({
+  user: one(user, { fields: [studentLessonProgress.userId], references: [user.id] }),
+}));
+
+export const siteSessionRelations = relations(siteSession, ({ one }) => ({
+  user: one(user, { fields: [siteSession.userId], references: [user.id] }),
+}));
+
 /* ------------------------------------------------------------------ *
  * Inferred types
  * ------------------------------------------------------------------ */
@@ -179,3 +238,5 @@ export type Lesson = typeof lesson.$inferSelect;
 export type NewLesson = typeof lesson.$inferInsert;
 export type Enrollment = typeof enrollment.$inferSelect;
 export type NewEnrollment = typeof enrollment.$inferInsert;
+export type StudentLessonProgress = typeof studentLessonProgress.$inferSelect;
+export type SiteSession = typeof siteSession.$inferSelect;
