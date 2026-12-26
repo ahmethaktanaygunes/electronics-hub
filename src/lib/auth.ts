@@ -30,6 +30,7 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
   },
+  trustedOrigins: ["https://learnelectronics.vercel.app"],
   user: {
     additionalFields: {
       isTevitStudent: {
